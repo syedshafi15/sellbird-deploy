@@ -1,30 +1,25 @@
-
 services:
   sellbird:
     build:
       context: .
-      dockerfile: Dockerfile
       args:
         SELLBIRD_UID: 1000
         SELLBIRD_GID: 1000
 
+    network_mode: host
     command: ["dashboard"]
+
+    volumes:
+      - type: bind
+        source: .
+        target: /app
+        bind:
+          create_host_path: false
+
+      - sellbird_claude:/home/sellbird/.claude
 
     restart: unless-stopped
     init: true
 
-    environment:
-      SELLBIRD_HOME: /app
-
-    volumes:
-      - sellbird_data:/app/data
-      - sellbird_config:/app/config
-      - sellbird_claude:/home/sellbird/.claude
-
-    ports:
-      - "127.0.0.1:5555:5555"
-
 volumes:
-  sellbird_data:
-  sellbird_config:
   sellbird_claude:
