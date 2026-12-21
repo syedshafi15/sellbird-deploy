@@ -16,8 +16,11 @@ WORKDIR /app
 # Python deps first (cached layer — rebuilds only when requirements change),
 # then Chromium + its system libraries in the same layer cleanup pass.
 COPY requirements.txt .
+# RUN pip install --no-cache-dir -r requirements.txt \
+#     && playwright install --with-deps chromium \
+#     && rm -rf /var/lib/apt/lists/* /root/.cache
 RUN pip install --no-cache-dir -r requirements.txt \
-    && playwright install --with-deps chromium \
+    && python -m playwright install --with-deps chromium \
     && rm -rf /var/lib/apt/lists/* /root/.cache
 
 # Match the checkout owner on Linux; remain non-root.
